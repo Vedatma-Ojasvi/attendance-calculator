@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance Calculator</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    padding: 30px;
+}
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000015;
+}
+h2 { color: #243b53; }
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+}
+#result {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Attendance Calculator</h2>
+
+    <label>Total Classes</label>
+    <input type="number" id="total" min="1">
+
+    <label>Classes Attended</label>
+    <input type="number" id="attended" min="0">
+
+    <button onclick="calculate()">Calculate Attendance</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function calculate() {
+    const total = document.getElementById("total").valueAsNumber;
+    const attended = document.getElementById("attended").valueAsNumber;
+    const result = document.getElementById("result");
+
+    if (!Number.isInteger(total) ||
+        !Number.isInteger(attended) ||
+        total <= 0 || attended < 0 ||
+        attended > total) {
+        result.style.color = "red";
+        result.textContent = "Please enter valid numbers.";
+        return;
+    }
+
+    const percentage = (attended / total) * 100;
+
+    result.style.color = percentage >= 75 ? "green" : "red";
+    result.textContent = percentage.toFixed(2) + "% — " +
+        (percentage >= 75 ? "Eligible" : "Not Eligible");
+}
+</script>
+</body>
+</html>
